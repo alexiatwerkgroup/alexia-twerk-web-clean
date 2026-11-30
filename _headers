@@ -1,6 +1,16 @@
 # Cloudflare Pages / Vercel headers (updated 2026-05-06)
 # Lighthouse Best Practices: HSTS, COOP, XFO, CSP, X-Content-Type-Options
 
+# Preview / staging hosts (*.pages.dev): never indexable. Cloudflare Pages host placeholders.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Novinhas (en revision, sin indexar): noindex tambien por header (cubre JSON y paginas ?c=)
+/novinhas/*
+  X-Robots-Tag: noindex, follow
+
 /*
   Cache-Control: public, max-age=0, must-revalidate
   Rating: RTA-5042-1996-1400-1577-RTA

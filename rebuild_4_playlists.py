@@ -131,7 +131,7 @@ def build_rk_items(videos: list[dict]) -> str:
         meta = title[36:75] if len(title) > 36 else ""
         oe = make_onerror(vid)
         out.append(
-            f'      <a class="rk-item" data-hot="1" data-vid="{vid}" data-number="#{i:03d}" href="#">\n'
+            f'      <a class="rk-item" data-hot="1" data-vid="{vid}" data-number="#{i:03d}" href="?v={vid}">\n'
             f'        <div class="rk-num {rk_color(i)}">#{i:02d}</div>\n'
             f'        <div class="rk-thumb"><img loading="lazy" decoding="async" '
             f'src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{escape_attr(title)}" '
